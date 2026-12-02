@@ -262,7 +262,8 @@
       <span class="ziak-sg__help-icon"><i data-lucide="mail"></i></span>
       <div class="ziak-sg__help-body">
         <p class="ziak-sg__help-title">EMAIL US</p>
-        <a href="mailto:{{ section.settings.support_email }}" class="ziak-sg__help-text ziak-sg__help-link">{{ section.settings.support_email }}</a>
+        {%- assign support_email = section.settings.support_email | default: 'ziakshop26@gmail.com' -%}
+        <a href="mailto:{{ support_email | escape }}" class="ziak-sg__help-text ziak-sg__help-link">{{ support_email | escape }}</a>
       </div>
     </div>
 
@@ -270,7 +271,7 @@
       <span class="ziak-sg__help-icon"><i data-lucide="message-circle"></i></span>
       <div class="ziak-sg__help-body">
         <p class="ziak-sg__help-title">WHATSAPP</p>
-        <p class="ziak-sg__help-text">{{ section.settings.whatsapp_number }}</p>
+        <a href="https://wa.me/919555830185" class="ziak-sg__help-text ziak-sg__help-link" target="_blank" rel="noopener">{{ section.settings.whatsapp_number | default: '+91 95558 30185' }}</a>
       </div>
     </div>
   </section>
@@ -442,7 +443,7 @@
     {
       "type": "text",
       "id": "support_email",
-      "default": "support@ziak.com",
+      "default": "ziakshop26@gmail.com",
       "label": "Support email"
     },
     {

@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ziak_size_guide": {
+      "type": "ziak-size-guide",
+      "settings": {
+        "announcement_text": "Free Shipping On All Orders Over ₹999 — Shop ZIAK Now",
+        "announcement_link_text": "DETAILS",
+        "announcement_link": "",
+        "link_men_url": "",
+        "link_women_url": "",
+        "link_about_url": "/pages/about",
+        "hero_image": "shopify://shop_images/DSC08912_42ddef85-e57f-43e0-a584-1f40190b5296.jpg",
+        "hero_eyebrow": "SIZE GUIDE",
+        "hero_title": "The right size makes all the difference.",
+        "hero_body": "Use our guide to find your perfect fit in ZIAK shoes. Designed in India for Indian feet.",
+        "hero_badge_text": "DESIGNED IN INDIA FOR INDIAN FEET",
+        "chart_title": "MEN'S SHOES SIZE CHART (INDIA)",
+        "step1_image": "shopify://shop_images/ChatGPT_Image_Aug_14_2026_06_49_04_PM.png",
+        "step2_image": "shopify://shop_images/ChatGPT_Image_Aug_14_2026_06_54_09_PM.png",
+        "step3_image": "shopify://shop_images/ChatGPT_Image_Aug_14_2026_06_54_43_PM.png",
+        "support_email": "ziakshop26@gmail.com",
+        "whatsapp_number": "+91 95558 30185"
+      }
+    },
+    "ziak_stand_for": {
+      "type": "ziak-about-stand-for",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ziak_size_guide",
+    "ziak_stand_for"
+  ]
+}

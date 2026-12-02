@@ -47,6 +47,31 @@
       <script>window.location.replace({{ routes.root_url | json }});</script>
     {%- endif -%}
 
+    {%- comment -%} Keep retired collection and content URLs useful for saved links. {%- endcomment -%}
+    {%- assign legacy_redirect_url = '' -%}
+    {%- case request.path -%}
+      {%- when '/collections/formal-shoes' -%}
+        {%- assign legacy_redirect_url = '/collections/all?category=Formal+Shoes' -%}
+      {%- when '/collections/brogues' -%}
+        {%- assign legacy_redirect_url = '/collections/all?category=Brogues' -%}
+      {%- when '/collections/derby-shoes' -%}
+        {%- assign legacy_redirect_url = '/collections/all?category=Derby+Shoes' -%}
+      {%- when '/collections/chelsea-boots' -%}
+        {%- assign legacy_redirect_url = '/collections/all?category=Chelsea+Boots' -%}
+      {%- when '/collections/loafers' -%}
+        {%- assign legacy_redirect_url = '/collections/all?category=Loafers' -%}
+      {%- when '/collections/mens' -%}
+        {%- assign legacy_redirect_url = '/collections/all' -%}
+      {%- when '/pages/blog' -%}
+        {%- assign legacy_redirect_url = '/pages/about' -%}
+      {%- when '/pages/our-store' -%}
+        {%- assign legacy_redirect_url = '/collections/all' -%}
+    {%- endcase -%}
+    {%- if legacy_redirect_url != blank -%}
+      <meta http-equiv="refresh" content="0; url={{ legacy_redirect_url }}">
+      <script>window.location.replace({{ legacy_redirect_url | json }});</script>
+    {%- endif -%}
+
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
@@ -335,7 +360,12 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {{ content_for_layout }}
+      {%- if request.path == '/policies/contact-information' -%}
+        {{ content_for_layout | replace: 'Contact number:9555830185', 'Contact number: +91 95558 30185' }}
+        {%- render 'ziak-store-contact-details' -%}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

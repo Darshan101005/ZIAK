@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ziak_store": {
@@ -18,9 +27,9 @@
         "hero_badge": "DELHI STORE — EST. 2023",
         "hours_days": "Mon – Sun",
         "hours_time": "10:00 AM – 9:00 PM",
-        "contact_phone": "+91 98765 43210",
-        "contact_email": "delhi@ziak.in",
-        "map_query": "Select Citywalk, Saket, New Delhi",
+        "contact_phone": "+91 95558 30185",
+        "contact_email": "ziakshop26@gmail.com",
+        "map_query": "ZIAK STORE A-398 GROUND FLOOR LANE NO 11 MAHAVIR ENCLAVE PART-II NEW DELHI 110059",
         "gallery_panel_top": "A SPACE FOR PEOPLE WHO APPRECIATE THE FINER THINGS.",
         "gallery_quote": "“More than a store, it’s a place to belong.”",
         "gallery_brand": "ZIAK",

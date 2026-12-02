@@ -37,7 +37,7 @@
     <nav class="ziak-hero__nav" id="ziak-cart-nav" aria-label="Main navigation" style="background:#FFFFFF;border-bottom:1px solid #E8E8E8;">
     <div class="ziak-hero__nav-left">
       <div class="ziak-hero__dropdown-wrapper">
-        <a href="{{ section.settings.link_men_url | default: '/collections/mens' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
+        <a href="{{ section.settings.link_men_url | default: '/collections/all' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
         {%- render 'ziak-mega-menu' -%}
       </div>
       <a href="{{ section.settings.link_about_url | default: '/pages/about' }}" class="ziak-hero__nav-link" style="color:#1A1A1A;">ABOUT</a>
@@ -128,7 +128,14 @@
                 <a href="{{ item.url }}" class="ziak-cart__name">{{ item.product.title }}</a>
                 {%- unless item.product.has_only_default_variant -%}
                   {%- for opt in item.options_with_values -%}
-                    <span class="ziak-cart__opt">{{ opt.value }}</span>
+                    {%- assign option_name = opt.name | downcase -%}
+                    {%- if option_name contains 'size' -%}
+                      <span class="ziak-cart__opt">Size: {{ opt.value }}</span>
+                    {%- elsif option_name contains 'color' or option_name contains 'colour' -%}
+                      <span class="ziak-cart__opt">Colour: {{ opt.value }}</span>
+                    {%- else -%}
+                      <span class="ziak-cart__opt">{{ opt.name }}: {{ opt.value }}</span>
+                    {%- endif -%}
                   {%- endfor -%}
                 {%- endunless -%}
                 <div class="ziak-cart__actions">

@@ -61,6 +61,7 @@
 /* ── Gallery ── */
 .ziak-pdp__gallery {
   display: flex;
+  min-width: 0;
   gap: 14px;
   position: sticky;
   top: 20px;
@@ -97,17 +98,24 @@
 
 .ziak-pdp__main-wrap {
   position: relative;
-  flex: 1;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
   border-radius: 8px;
   overflow: hidden;
-  background: var(--p-soft);
+  background: #FFFFFF;
   aspect-ratio: 1 / 1;
 }
 
 .ziak-pdp__main-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
   padding: 0;
   display: block;
   transition: opacity 0.25s ease;
@@ -454,6 +462,38 @@
 }
 
 .ziak-pdp__tab-panels { min-height: 200px; }
+
+/* Native disclosure keeps the complete description available without JavaScript. */
+.ziak-pdp__description-toggle > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ziak-pdp__description-toggle > summary::-webkit-details-marker { display: none; }
+.ziak-pdp__description-toggle > summary::marker { content: ''; }
+.ziak-pdp__description-preview {
+  display: block;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.ziak-pdp__description-action {
+  display: inline-block;
+  color: var(--p-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+.ziak-pdp__description-toggle > summary:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 5px;
+}
+.ziak-pdp__description-less { display: none; }
+.ziak-pdp__description-toggle[open] .ziak-pdp__description-preview,
+.ziak-pdp__description-toggle[open] .ziak-pdp__description-more { display: none; }
+.ziak-pdp__description-toggle[open] .ziak-pdp__description-less { display: inline; }
+.ziak-pdp__description-full { margin-top: 12px; }
 .ziak-pdp__tab-panel { display: none; animation: ziakFadeIn 0.3s ease; }
 .ziak-pdp__tab-panel.is-active { display: block; }
 .ziak-pdp__tab-panel p {
@@ -635,12 +675,19 @@
 /* ═══════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════ */
+/* Give laptop galleries more room without changing the mobile layout. */
+@media (min-width: 991px) and (max-width: 1600px) {
+  .ziak-pdp__wrap { max-width: 1440px; padding-inline: 28px; }
+  .ziak-pdp__hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; }
+}
+
 @media (max-width: 990px) {
   .ziak-pdp__hero { grid-template-columns: 1fr; gap: 28px; }
   .ziak-pdp__gallery {
     flex-direction: column-reverse;
     position: static;
   }
+  .ziak-pdp__main-wrap { flex: none; }
   .ziak-pdp__thumbs {
     flex-direction: row;
     width: auto;
@@ -658,7 +705,7 @@
 @media (max-width: 749px) {
   .ziak-pdp__wrap { padding: 0 20px; }
   .ziak-pdp__hero { gap: 20px; }
-  .ziak-pdp__main-wrap { aspect-ratio: auto; min-height: 320px; }
+  .ziak-pdp__main-wrap { aspect-ratio: 1 / 1; min-height: 0; flex: none; }
   .ziak-pdp__thumb { width: 58px; height: 58px; }
   .ziak-pdp__tabs-bar { gap: 20px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .ziak-pdp__tab-btn { font-size: 1.05rem; flex-shrink: 0; }

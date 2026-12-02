@@ -52,7 +52,7 @@
     <nav class="ziak-hero__nav" id="ziak-pdp-nav" aria-label="Main navigation" style="background:#FFFFFF;border-bottom:1px solid #E8E8E8;">
     <div class="ziak-hero__nav-left">
       <div class="ziak-hero__dropdown-wrapper">
-        <a href="{{ section.settings.link_men_url | default: '/collections/mens' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
+        <a href="{{ section.settings.link_men_url | default: '/collections/all' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
         {%- render 'ziak-mega-menu' -%}
       </div>
       <a href="{{ section.settings.link_about_url | default: '/pages/about' }}" class="ziak-hero__nav-link" style="color:#1A1A1A;">ABOUT</a>
@@ -125,6 +125,8 @@
           <img id="ziak-pdp-main-img" class="ziak-pdp__main-img"
                src="{{ product.featured_image | image_url: width: 1200 }}"
                alt="{{ product.featured_image.alt | escape | default: product.title }}"
+               width="{{ product.featured_image.width }}"
+               height="{{ product.featured_image.height }}"
                loading="eager">
           <button class="ziak-pdp__zoom-btn" id="ziak-pdp-zoom-btn" type="button" aria-label="Zoom image">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -355,7 +357,22 @@
         <div class="ziak-pdp__tab-panels">
           <!-- Description -->
           <div class="ziak-pdp__tab-panel is-active" data-tab-panel="description">
-            {{ product.description }}
+            {%- assign description_text = product.description | strip_html | strip -%}
+            {%- assign description_words = description_text | split: ' ' -%}
+            {%- if description_words.size > 55 -%}
+              <details class="ziak-pdp__description-toggle">
+                <summary>
+                  <span class="ziak-pdp__description-preview">{{ description_text | truncatewords: 45 | escape }}</span>
+                  <span class="ziak-pdp__description-action">
+                    <span class="ziak-pdp__description-more">Read more</span>
+                    <span class="ziak-pdp__description-less">Read less</span>
+                  </span>
+                </summary>
+                <div class="ziak-pdp__description-full">{{ product.description }}</div>
+              </details>
+            {%- else -%}
+              {{ product.description }}
+            {%- endif -%}
             <p class="ziak-pdp__tab-sku" id="ziak-pdp-sku">SKU: {{ current_variant.sku | default: 'N/A' }}</p>
           </div>
 

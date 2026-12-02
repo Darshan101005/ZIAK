@@ -38,7 +38,7 @@
     <nav class="ziak-hero__nav" id="ziak-contact-nav" aria-label="Main navigation" style="background:#FFFFFF;border-bottom:1px solid #E8E8E8;">
     <div class="ziak-hero__nav-left">
       <div class="ziak-hero__dropdown-wrapper">
-        <a href="{{ section.settings.link_men_url | default: '/collections/mens' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
+        <a href="{{ section.settings.link_men_url | default: '/collections/all' }}" class="ziak-hero__nav-link ziak-hero__nav-link--dropdown" style="color:#1A1A1A;">MEN</a>
         {%- render 'ziak-mega-menu' -%}
       </div>
       <a href="{{ section.settings.link_about_url | default: '/pages/about' }}" class="ziak-hero__nav-link" style="color:#1A1A1A;">ABOUT</a>
@@ -128,7 +128,8 @@
           <span class="ziak-contact__touch-icon"><i data-lucide="mail"></i></span>
           <div class="ziak-contact__touch-body">
             <p class="ziak-contact__touch-title">EMAIL US</p>
-            <p class="ziak-contact__touch-text">Drop us an email anytime.<br><a href="mailto:{{ section.settings.support_email | default: 'support@ziak.com' }}" class="ziak-contact__touch-link">{{ section.settings.support_email | default: 'support@ziak.com' }}</a></p>
+            {%- assign support_email = section.settings.support_email | default: 'ziakshop26@gmail.com' -%}
+            <p class="ziak-contact__touch-text">Drop us an email anytime.<br><a href="mailto:{{ support_email | escape }}" class="ziak-contact__touch-link">{{ support_email | escape }}</a></p>
           </div>
         </div>
 
@@ -136,7 +137,7 @@
           <span class="ziak-contact__touch-icon"><i data-lucide="phone"></i></span>
           <div class="ziak-contact__touch-body">
             <p class="ziak-contact__touch-title">CALL US</p>
-            <p class="ziak-contact__touch-text">Speak with our support team.<br>{{ section.settings.phone_number | default: '+91 95558 30185' }}</p>
+            <p class="ziak-contact__touch-text">Speak with our support team.<br><a href="tel:{{ section.settings.phone_number | default: '+919555830185' | replace: ' ', '' }}">{{ section.settings.phone_number | default: '+91 95558 30185' }}</a></p>
           </div>
         </div>
 
@@ -144,9 +145,7 @@
           <span class="ziak-contact__touch-icon"><i data-lucide="map-pin"></i></span>
           <div class="ziak-contact__touch-body">
             <p class="ziak-contact__touch-title">OUR OFFICE</p>
-            <p class="ziak-contact__touch-text">{{ section.settings.office_address | default: 'ZIAK Footwear Pvt. Ltd.
-No. 21, 3rd Floor, Patel Street,
-T. Nagar, Chennai – 600017, India' | newline_to_br }}</p>
+            <p class="ziak-contact__touch-text">{{ section.settings.office_address | newline_to_br }}</p>
           </div>
         </div>
       </div>
@@ -213,7 +212,7 @@ T. Nagar, Chennai – 600017, India' | newline_to_br }}</p>
         <p class="ziak-contact__help-text">Our team is here to assist you. Reach out anytime.</p>
       </div>
     </div>
-    <a href="{{ section.settings.chat_link | default: '#' }}" class="ziak-contact__help-btn">
+    <a href="https://wa.me/919555830185" class="ziak-contact__help-btn" target="_blank" rel="noopener">
       CHAT WITH US
       <i data-lucide="message-circle"></i>
     </a>
@@ -285,7 +284,7 @@ T. Nagar, Chennai – 600017, India' | newline_to_br }}</p>
     {
       "type": "text",
       "id": "support_email",
-      "default": "support@ziak.com",
+      "default": "ziakshop26@gmail.com",
       "label": "Support email"
     },
     {
@@ -297,7 +296,7 @@ T. Nagar, Chennai – 600017, India' | newline_to_br }}</p>
     {
       "type": "textarea",
       "id": "office_address",
-      "default": "ZIAK Footwear Pvt. Ltd.\nNo. 21, 3rd Floor, Patel Street,\nT. Nagar, Chennai – 600017, India",
+      "default": "ZIAK STORE\nA-398 GROUND FLOOR LANE NO 11\nMAHAVIR ENCLAVE PART-II\nNEW DELHI 110059",
       "label": "Office address"
     },
     {

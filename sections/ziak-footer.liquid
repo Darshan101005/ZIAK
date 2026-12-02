@@ -10,11 +10,11 @@
       <h3 class="ziak-footer__col-heading">Shop</h3>
       <ul class="ziak-footer__links">
         <li><a href="/collections/all" class="ziak-footer__link">All Shoes</a></li>
-        <li><a href="/collections/formal-shoes" class="ziak-footer__link">Formal Shoes</a></li>
-        <li><a href="/collections/brogues" class="ziak-footer__link">Brogues</a></li>
-        <li><a href="/collections/derby-shoes" class="ziak-footer__link">Derby Shoes</a></li>
-        <li><a href="/collections/chelsea-boots" class="ziak-footer__link">Chelsea Boots</a></li>
-        <li><a href="/collections/loafers" class="ziak-footer__link">Loafers</a></li>
+        <li><a href="/collections/all?category=Formal+Shoes" class="ziak-footer__link">Formal Shoes</a></li>
+        <li><a href="/collections/all?category=Brogues" class="ziak-footer__link">Brogues</a></li>
+        <li><a href="/collections/all?category=Derby+Shoes" class="ziak-footer__link">Derby Shoes</a></li>
+        <li><a href="/collections/all?category=Chelsea+Boots" class="ziak-footer__link">Chelsea Boots</a></li>
+        <li><a href="/collections/all?category=Loafers" class="ziak-footer__link">Loafers</a></li>
       </ul>
     </div>
 
@@ -23,8 +23,6 @@
       <h3 class="ziak-footer__col-heading">Company</h3>
       <ul class="ziak-footer__links">
         <li><a href="/pages/about" class="ziak-footer__link">About</a></li>
-        <li><a href="/pages/our-store" class="ziak-footer__link">Our Store</a></li>
-        <li><a href="/pages/blog" class="ziak-footer__link">Blog</a></li>
         <li><a href="/pages/contact" class="ziak-footer__link">Contact</a></li>
       </ul>
     </div>
@@ -125,7 +123,7 @@
 
   <!-- ── Bottom bar ── -->
   <div class="ziak-footer__bottom">
-    <p class="ziak-footer__copy">{{ section.settings.copyright_text }}</p>
+    <p class="ziak-footer__copy">{{ section.settings.copyright_text | replace: '2025 ', '' | replace: '2025', '' | strip }}</p>
   </div>
 
 </footer>
@@ -230,7 +228,7 @@
     {
       "type": "text",
       "id": "copyright_text",
-      "default": "© 2025 ZIAK. All rights reserved.",
+      "default": "© ZIAK. All rights reserved.",
       "label": "Copyright text"
     }
   ],

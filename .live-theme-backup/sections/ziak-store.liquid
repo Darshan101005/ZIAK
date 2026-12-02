@@ -74,7 +74,7 @@
 <div class="ziak-store">
 
   {%- comment -%} ZIAK store location — hardcoded so every button/map points to the real address {%- endcomment -%}
-  {%- assign map_q = 'A-398, Lane No 11, Mahavir Enclave Part 2, New Delhi 110059' -%}
+  {%- assign map_q = 'ZIAK STORE A-398 GROUND FLOOR LANE NO 11 MAHAVIR ENCLAVE PART-II NEW DELHI 110059' -%}
   {%- assign maps_link = map_q | url_encode | prepend: 'https://www.google.com/maps/search/?api=1&query=' -%}
 
   <!-- ══════════ 1. HERO (split) ══════════ -->
@@ -135,7 +135,7 @@
         <span class="ziak-store__info-icon"><i data-lucide="phone"></i></span>
         <div>
           <p class="ziak-store__info-title">CONTACT</p>
-        <p class="ziak-store__info-text"><a href="tel:{{ section.settings.contact_phone | default: '+919555830185' | replace: ' ', '' }}">{{ section.settings.contact_phone | default: '+91 9555830185' }}</a></p>
+        <p class="ziak-store__info-text"><a href="tel:{{ section.settings.contact_phone | default: '+919555830185' | replace: ' ', '' }}">{{ section.settings.contact_phone | default: '+91 95558 30185' }}</a></p>
         </div>
       </div>
       <div class="ziak-store__info-row">
@@ -255,13 +255,13 @@
     { "type": "text", "id": "hero_badge", "default": "DELHI STORE — EST. 2023", "label": "Corner badge" },
 
     { "type": "header", "content": "2. Store Details" },
-    { "type": "richtext", "id": "store_address", "default": "<p><strong>ZIAK STORE</strong><br/>A-398, Ground Floor, Lane No. 11<br/>Mahavir Enclave Part-II<br/>New Delhi – 110059</p>", "label": "Address" },
+    { "type": "richtext", "id": "store_address", "default": "<p><strong>ZIAK STORE</strong><br/>A-398 GROUND FLOOR LANE NO 11<br/>MAHAVIR ENCLAVE PART-II<br/>NEW DELHI 110059</p>", "label": "Address" },
     { "type": "url", "id": "directions_url", "label": "Get directions link" },
     { "type": "text", "id": "hours_days", "default": "Mon – Sun", "label": "Store hours — days" },
     { "type": "text", "id": "hours_time", "default": "10:00 AM – 9:00 PM", "label": "Store hours — time" },
-    { "type": "text", "id": "contact_phone", "default": "+91 9555830185", "label": "Phone" },
+    { "type": "text", "id": "contact_phone", "default": "+91 95558 30185", "label": "Phone" },
     { "type": "text", "id": "contact_email", "default": "delhi@ziak.in", "label": "Email" },
-    { "type": "text", "id": "map_query", "default": "ZIAK STORE, A-398, Lane No 11, Mahavir Enclave Part 2, New Delhi 110059", "label": "Map location (address to show)" },
+    { "type": "text", "id": "map_query", "default": "ZIAK STORE A-398 GROUND FLOOR LANE NO 11 MAHAVIR ENCLAVE PART-II NEW DELHI 110059", "label": "Map location (address to show)" },
 
     { "type": "header", "content": "4. Gallery" },
     { "type": "image_picker", "id": "gallery_1", "label": "Large image (you add)" },

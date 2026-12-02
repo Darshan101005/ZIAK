@@ -36,6 +36,8 @@
   border-radius: 2px;
   cursor: pointer;
   background: #f0f0f0;
+  border: 1px solid #D8D6D2;
+  box-sizing: border-box;
 }
 
 .ziak-topcats__card::before {
