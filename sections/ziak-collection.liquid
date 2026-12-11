@@ -219,6 +219,7 @@
           24 styles available
         {%- endif -%}
       </p>
+      <p class="ziak-coll__category-copy" id="ziak-category-copy" data-all="Our collection is built around the latter — versatile styles in considered colours and timeless silhouettes that work across occasions." data-formal-shoes="Refined silhouettes for meetings, occasions and moments that call for something sharper." data-brogues="Classic detailing with a modern attitude." data-derby-shoes="A timeless everyday essential, built around effortless versatility." data-chelsea-boots="Clean lines. Easy styling. A confident finish." data-loafers="Slip in. Step out. Stay effortlessly sharp.">Our collection is built around the latter — versatile styles in considered colours and timeless silhouettes that work across occasions.</p>
       <div class="ziak-coll__toolbar-right">
         <button class="ziak-coll__filter-btn" id="ziak-filter-btn" aria-label="Open filters">
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
@@ -238,6 +239,10 @@
         </div>
       </div>
     </div>
+
+    {%- if collection.handle == 'all' -%}
+      {%- render 'ziak-marketplace-links', placement: 'collection' -%}
+    {%- endif -%}
 
     <!-- Category pills — client-side reorder ("selected first, then More from ZIAK") -->
     <div class="ziak-coll__pills" id="ziak-coll-pills">
@@ -552,6 +557,8 @@
         if (sb) sb.querySelectorAll('.ziak-coll__sb-link').forEach(function (l) {
           l.classList.toggle('ziak-coll__sb-link--active', (l.getAttribute('data-category') || '') === selectedCategory);
         });
+        var categoryCopy = document.getElementById('ziak-category-copy');
+        if (categoryCopy) categoryCopy.textContent = categoryCopy.getAttribute('data-' + (selectedCategory || 'all').toLowerCase().replace(/\s+/g, '-')) || categoryCopy.getAttribute('data-all');
       }
 
       function render() {

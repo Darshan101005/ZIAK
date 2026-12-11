@@ -47,6 +47,8 @@
     <!-- Col 4: Email + Socials -->
     <div class="ziak-footer__col ziak-footer__col--right">
 
+      {%- render 'ziak-marketplace-links', placement: 'footer' -%}
+
       <!-- Email signup -->
       <p class="ziak-footer__email-label" id="ziak-footer-email-label">{{ section.settings.email_heading }}</p>
       <form class="ziak-footer__email-form" id="ziak-footer-email-form" action="/contact#contact_form" method="post" accept-charset="UTF-8">
@@ -71,11 +73,12 @@
 
       <!-- Social icons -->
       <div class="ziak-footer__socials" id="ziak-footer-socials">
-        {%- if section.settings.social_instagram != blank -%}
-          <a href="{{ section.settings.social_instagram }}" class="ziak-footer__social-link" target="_blank" rel="noopener" aria-label="Instagram" id="ziak-footer-instagram">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-        {%- endif -%}
+        <a href="https://www.instagram.com/theziakshop/" class="ziak-footer__social-link" target="_blank" rel="noopener" aria-label="ZIAK on Instagram" id="ziak-footer-instagram" title="ZIAK on Instagram">
+          {{- 'ziak-brand-instagram.svg' | inline_asset_content -}}
+        </a>
+        <a href="https://wa.me/919555830185" class="ziak-footer__social-link" target="_blank" rel="noopener" aria-label="Chat with ZIAK on WhatsApp" id="ziak-footer-whatsapp" title="WhatsApp: +91 95558 30185">
+          {{- 'ziak-brand-whatsapp.svg' | inline_asset_content -}}
+        </a>
         {%- if section.settings.social_facebook != blank -%}
           <a href="{{ section.settings.social_facebook }}" class="ziak-footer__social-link" target="_blank" rel="noopener" aria-label="Facebook" id="ziak-footer-facebook">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>

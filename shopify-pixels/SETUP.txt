@@ -1,0 +1,31 @@
+ZIAK Marketplace Clicks — GA4 G-28G7JR3X0K
+
+Google & YouTube stays connected. This custom pixel sends only marketplace_click;
+it does not subscribe to page_viewed, product_viewed, add_to_cart or purchase.
+
+ONE-TIME ACTIVATION IN SHOPIFY
+1. Open Shopify Admin > Settings > Customer events.
+2. Add a custom pixel named ZIAK Marketplace Clicks.
+3. Paste the entire contents of shopify-pixels/ziak-marketplace-ga4.js (without script tags).
+4. Set Analytics as the required data-processing permission. This pixel does not require marketing permission.
+5. Save, then Connect. Keep only one copy of this custom pixel connected.
+
+VERIFY
+1. Use the pixel's Test/Pixel Helper function, and accept analytics consent if requested.
+2. Visit a product page and click its Amazon or Flipkart button.
+3. The Shopify custom event is ziak:marketplace_click; its GA4 event is marketplace_click.
+4. Check Analytics > Reports > Realtime for marketplace_click.
+   The event does not establish that an Amazon or Flipkart purchase occurred.
+
+REPORT BREAKDOWNS
+In GA4 Admin > Custom definitions, create event-scoped custom dimensions:
+  Marketplace -> marketplace
+  Product -> product_handle
+  Button placement -> placement
+  Product colour -> product_color
+An Explore report can use these dimensions with Event count and Total users,
+filtered to Event name = marketplace_click.
+Custom-dimension reports are not retroactive; allow processing time after setup.
+
+Counts start only after the pixel is connected and the visitor permits analytics.
+The code has been tested locally; GA4 receipt still needs the Realtime check above.

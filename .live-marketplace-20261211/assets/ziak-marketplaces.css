@@ -1,0 +1,38 @@
+.ziak-marketplaces { box-sizing: border-box; }
+.ziak-marketplaces__label { margin: 0 0 10px; color: #666; font: 500 13px/1.4 'Inter', Arial, sans-serif; }
+.ziak-marketplaces__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.ziak-marketplace-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid #D5D2CC;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  font: 600 13px/1.4 'Inter', Arial, sans-serif;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.ziak-marketplace-link:hover { background: #F7F6F3; border-color: #888; color: #1A1A1A; }
+.ziak-marketplace-link:focus-visible, .ziak-footer .ziak-footer__social-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.ziak-marketplace-link .ziak-brand-icon { display: block; flex: none; width: 22px; height: 22px; fill: currentColor; stroke: none; }
+.ziak-marketplace-link--amazon .ziak-brand-icon { color: #1A1A1A; }
+.ziak-marketplace-link--flipkart .ziak-brand-icon { color: #2874F0; }
+.ziak-marketplaces--product { padding-top: 18px; margin-top: 18px; border-top: 1px solid #E6E4DF; }
+.ziak-marketplaces--product .ziak-marketplace-link { flex: 1 1 160px; }
+.ziak-marketplaces--collection { margin: 0 0 24px; }
+.ziak-footer .ziak-marketplaces { margin-bottom: 4px; }
+.ziak-footer .ziak-marketplaces__label { color: #FDFBF7; font-size: 14px; }
+.ziak-footer .ziak-marketplace-link { flex: 1 1 110px; padding-inline: 12px; border-color: rgba(253, 251, 247, 0.35); background: transparent; color: #FDFBF7; }
+.ziak-footer .ziak-marketplace-link:hover { background: rgba(255, 255, 255, 0.08); border-color: #FDFBF7; }
+.ziak-footer .ziak-marketplace-link .ziak-brand-icon { color: inherit; }
+.ziak-footer .ziak-footer__social-link { width: 44px; height: 44px; }
+.ziak-footer .ziak-footer__social-link .ziak-brand-icon { width: 23px; height: 23px; fill: currentColor; stroke: none; }
+@media (max-width: 749px) {
+  .ziak-marketplaces--collection .ziak-marketplace-link { flex: 1 1 120px; }
+  .ziak-marketplaces--product .ziak-marketplace-link { flex-basis: 140px; padding-inline: 10px; }
+}

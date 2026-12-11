@@ -3,6 +3,8 @@
 {{ 'ziak-card.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ziak-card.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ziak-product.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ziak-product-share.js' | asset_url }}" defer="defer"></script>
+{{ 'ziak-product-share.css' | asset_url | stylesheet_tag }}
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
 <style>
@@ -137,7 +139,10 @@
       <!-- RIGHT: Product info -->
       <div class="ziak-pdp__info">
         <p class="ziak-pdp__brand">{{ product.vendor | default: 'ZIAK' }}</p>
-        <h1 class="ziak-pdp__title">{{ product.title }}</h1>
+        <div class="ziak-pdp__heading-row">
+          <h1 class="ziak-pdp__title">{{ product.title }}</h1>
+          {%- render 'ziak-product-share', product: product, variant: current_variant, section_id: section.id -%}
+        </div>
 
         <div class="ziak-pdp__price-row">
           <span class="ziak-pdp__price {% if current_variant.compare_at_price > current_variant.price %}ziak-pdp__price--sale{% endif %}" id="ziak-pdp-price">{{ current_variant.price | money }}</span>
@@ -341,6 +346,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span class="ziak-pdp__wish-label">ADD TO WISHLIST</span>
         </button>
+        {%- render 'ziak-marketplace-links', placement: 'product', product: product -%}
       </div>
     </div>
 

@@ -331,6 +331,8 @@
 
     {%- comment -%} ZIAK — global wishlist store (localStorage) available on every page {%- endcomment -%}
     <script src="{{ 'ziak-wishlist.js' | asset_url }}" defer="defer"></script>
+    {{ 'ziak-marketplaces.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ziak-marketplaces.js' | asset_url }}" defer="defer"></script>
 
     {%- comment -%} ZIAK — hide the page scrollbar site-wide (scrolling still works) {%- endcomment -%}
     <style>

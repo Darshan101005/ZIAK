@@ -77,15 +77,20 @@
       b.style.display = count > 0 ? '' : 'none';
     });
   }
+  var cartRefreshSequence = 0;
   window.ZiakCart = {
     refresh: function () {
-      fetch('/cart.js', { headers: { Accept: 'application/json' } })
-        .then(function (r) { return r.json(); })
+      var sequence = ++cartRefreshSequence;
+      var root = (window.Shopify && window.Shopify.routes) ? window.Shopify.routes.root : '/';
+      return fetch(root + 'cart.js', { cache: 'no-store', credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('Cart refresh failed'); return r.json(); })
         .then(function (cart) {
+          if (sequence !== cartRefreshSequence) return cart;
           updateCartBubbles(cart.item_count || 0);
           document.dispatchEvent(new CustomEvent('ziak:cart:synced', { detail: cart }));
+          return cart;
         })
-        .catch(function () {});
+        .catch(function () { return null; });
     }
   };
 

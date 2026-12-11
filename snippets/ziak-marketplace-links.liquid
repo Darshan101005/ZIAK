@@ -1,0 +1,86 @@
+{%- comment -%}
+  Product mappings supplied in ALL LINKS.txt; common links are used only for collection/footer placements.
+  Arguments: placement ('product', 'collection', 'footer'), product (product placement only).
+{%- endcomment -%}
+{%- liquid
+  assign marketplace_product_handle = 'all-products'
+  assign marketplace_product_name = 'All ZIAK products'
+  assign marketplace_product_id = ''
+  assign marketplace_product_color = ''
+  assign amazon_url = 'https://www.amazon.in/s?me=A1YAX2IX5ZKG7D&marketplaceID=A21TJRUUN4KGV'
+  assign flipkart_url = 'https://www.flipkart.com/search?q=ziak&otracker=search&otracker1=search&marketplace=FLIPKART&as-show=on&as=off&augment=false'
+  if placement == 'product'
+    assign amazon_url = ''
+    assign flipkart_url = ''
+    assign marketplace_product_handle = product.handle
+    assign marketplace_product_name = product.title
+    assign marketplace_product_id = product.id
+    case product.handle
+      when 'black-derby'
+        assign amazon_url = 'https://amzn.in/d/0gbsjYHO'
+        assign flipkart_url = 'https://dl.flipkart.com/s/VlZlyJuuuN'
+        assign marketplace_product_color = 'Black'
+      when 'brown-derby'
+        assign amazon_url = 'https://amzn.in/d/0hnLuARE'
+        assign flipkart_url = 'https://dl.flipkart.com/s/0WHG_ONNNN'
+        assign marketplace_product_color = 'Brown'
+      when 'black-leather-loafer'
+        assign amazon_url = 'https://amzn.in/d/0jbiyVYy'
+        assign flipkart_url = 'https://dl.flipkart.com/s/VlhXziuuuN'
+        assign marketplace_product_color = 'Black'
+      when 'loafers'
+        assign amazon_url = 'https://amzn.in/d/041qm0JH'
+        assign flipkart_url = 'https://dl.flipkart.com/s/VztfkFuuuN'
+        assign marketplace_product_color = 'Brown'
+      when 'formal-black-shoe'
+        assign amazon_url = 'https://amzn.in/d/0aznlK41'
+        assign flipkart_url = 'https://dl.flipkart.com/s/0W4G7xNNNN'
+        assign marketplace_product_color = 'Black'
+      when 'brown-formal-shoe'
+        assign amazon_url = 'https://amzn.in/d/0anarjlp'
+        assign flipkart_url = 'https://dl.flipkart.com/s/VlodTMuuuN'
+        assign marketplace_product_color = 'Brown'
+      when 'black-brogues'
+        assign amazon_url = 'https://amzn.in/d/00a1ZtxK'
+        assign flipkart_url = 'https://dl.flipkart.com/s/VlQlIHuuuN'
+        assign marketplace_product_color = 'Black'
+      when 'brown-brogues'
+        assign amazon_url = 'https://amzn.in/d/0a2z808t'
+        assign flipkart_url = 'https://dl.flipkart.com/s/0W8HyrNNNN'
+        assign marketplace_product_color = 'Brown'
+      when 'black-chelsea-boots'
+        assign amazon_url = 'https://amzn.in/d/0h76cm2m'
+        assign flipkart_url = 'https://dl.flipkart.com/s/0WLgzUNNNN'
+        assign marketplace_product_color = 'Black'
+      when 'brown-chelsea'
+        assign amazon_url = 'https://amzn.in/d/03jxLDRe'
+        assign flipkart_url = 'https://dl.flipkart.com/s/0WMZdYNNNN'
+        assign marketplace_product_color = 'Brown'
+    endcase
+  endif
+-%}
+{%- if amazon_url != blank or flipkart_url != blank -%}
+  <div class="ziak-marketplaces ziak-marketplaces--{{ placement | escape }}" aria-label="Shop ZIAK on marketplaces">
+    <p class="ziak-marketplaces__label">{% if placement == 'product' %}Also available on{% else %}Shop ZIAK on{% endif %}</p>
+    <div class="ziak-marketplaces__links">
+      {%- if amazon_url != blank -%}
+        <a href="{{ amazon_url | escape }}" class="ziak-marketplace-link ziak-marketplace-link--amazon" target="_blank" rel="noopener external"
+           data-ziak-marketplace="amazon" data-marketplace-placement="{{ placement | escape }}"
+           data-marketplace-product="{{ marketplace_product_handle | escape }}" data-marketplace-product-name="{{ marketplace_product_name | escape }}"
+           data-marketplace-product-id="{{ marketplace_product_id }}" data-marketplace-color="{{ marketplace_product_color | escape }}">
+          {{- 'ziak-brand-amazon.svg' | inline_asset_content -}}
+          <span>{% if placement == 'product' %}Buy on Amazon{% else %}Amazon{% endif %}</span>
+        </a>
+      {%- endif -%}
+      {%- if flipkart_url != blank -%}
+        <a href="{{ flipkart_url | escape }}" class="ziak-marketplace-link ziak-marketplace-link--flipkart" target="_blank" rel="noopener external"
+           data-ziak-marketplace="flipkart" data-marketplace-placement="{{ placement | escape }}"
+           data-marketplace-product="{{ marketplace_product_handle | escape }}" data-marketplace-product-name="{{ marketplace_product_name | escape }}"
+           data-marketplace-product-id="{{ marketplace_product_id }}" data-marketplace-color="{{ marketplace_product_color | escape }}">
+          {{- 'ziak-brand-flipkart.svg' | inline_asset_content -}}
+          <span>{% if placement == 'product' %}Buy on Flipkart{% else %}Flipkart{% endif %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

@@ -308,6 +308,12 @@
 
     /* ── Cart refresh ── */
     function refreshCart() {
+      if (window.ZiakCart && typeof window.ZiakCart.refresh === 'function') {
+        return Promise.resolve(window.ZiakCart.refresh()).then(function (cart) {
+          document.dispatchEvent(new CustomEvent('ziak:cart:updated', { detail: cart }));
+          return cart;
+        });
+      }
       var root = (window.Shopify && window.Shopify.routes) ? window.Shopify.routes.root : '/';
       fetch(root + '?section_id=cart-icon-bubble')
         .then(function (r) { return r.text(); })
