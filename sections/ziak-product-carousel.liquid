@@ -1,6 +1,7 @@
 {{ 'section-ziak-product-carousel.css' | asset_url | stylesheet_tag }}
 {{ 'ziak-card.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ziak-card.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ziak-swipe.js' | asset_url }}" defer="defer"></script>
 
 <div class="ziak-carousel" id="ziak-product-carousel" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
 
@@ -76,6 +77,7 @@
     // ── Clone cards for infinite loop ──────────────────────────
     const originalCards = Array.from(track.querySelectorAll('.ziak-carousel__card'));
     const totalOriginal = originalCards.length;
+    if (totalOriginal < 2) return;
 
     // Append clones AFTER originals
     originalCards.forEach(function(card) {
@@ -114,7 +116,8 @@
     }
 
     // After transition ends: if we're in the clone zone, silently snap back
-    track.addEventListener('transitionend', function() {
+    track.addEventListener('transitionend', function(event) {
+      if (event.target !== track || event.propertyName !== 'transform') return;
       isTransitioning = false;
       if (currentIndex >= totalOriginal) {
         // We are viewing clones — snap silently back to originals
@@ -176,6 +179,20 @@
       pauseAndResume();
     });
 
+    if (window.ZiakSwipe) {
+      window.ZiakSwipe.bind(viewport, {
+        onStart: function() {
+          stopAutoPlay();
+          if (resumeTimer) clearTimeout(resumeTimer);
+        },
+        onEnd: pauseAndResume,
+        onSwipe: function(direction) {
+          if (direction > 0) slideNext();
+          else slidePrev();
+        }
+      });
+    }
+
     // Arrows always active in infinite mode
     prevBtn.style.opacity = '1';
     prevBtn.style.pointerEvents = 'auto';
@@ -195,6 +212,8 @@
 
     // ── Resize ────────────────────────────────────────────────
     window.addEventListener('resize', function() {
+      isTransitioning = false;
+      currentIndex = ((currentIndex % totalOriginal) + totalOriginal) % totalOriginal;
       goTo(currentIndex, false);
     });
 

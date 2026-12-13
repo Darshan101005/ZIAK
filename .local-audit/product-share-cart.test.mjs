@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const source = '.live-product-share-20261206/';
+const source = ''; // Exercise the current workspace files, not a historical deployment snapshot.
 const shareSource = fs.readFileSync(source + 'assets/ziak-product-share.js', 'utf8');
 const cartSource = fs.readFileSync(source + 'assets/ziak-wishlist.js', 'utf8');
 const productSource = fs.readFileSync(source + 'assets/ziak-product.js', 'utf8');

@@ -52,6 +52,22 @@
       });
     });
 
+    // Swipe the main image on mobile; reuse thumbnail navigation and its active state.
+    if (mainImg && thumbs.length > 1 && window.ZiakSwipe) {
+      window.ZiakSwipe.bind($('.ziak-pdp__main-wrap'), {
+        onSwipe: function (direction) {
+          var index = thumbs.findIndex(function (thumb) { return thumb.classList.contains('is-active'); });
+          if (index < 0) index = 0;
+          var next = thumbs[(index + direction + thumbs.length) % thumbs.length];
+          next.click();
+          var rail = $('.ziak-pdp__thumbs');
+          if (rail && typeof rail.scrollTo === 'function') {
+            rail.scrollTo({ left: Math.max(0, next.offsetLeft - rail.offsetLeft - (rail.clientWidth - next.offsetWidth) / 2), behavior: 'smooth' });
+          }
+        }
+      });
+    }
+
     /* ── Zoom lightbox ── */
     var zoomBtn     = $('#ziak-pdp-zoom-btn');
     var zoomOverlay = $('#ziak-pdp-zoom-overlay');
